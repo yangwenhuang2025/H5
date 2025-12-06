@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数载民生·智显黔程</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <!-- 字体引用：汉仪旗黑（标题）和思源黑体 Light（按钮） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* 汉仪旗黑字体（标题） - 使用思源黑体 Heavy 作为替代 */
+        @font-face {
+            font-family: 'HanyiQhei';
+            src: local('Microsoft YaHei Bold'), local('SimHei');
+            font-weight: 700;
+        }
+        /* 思源黑体 Light（按钮） */
+        .source-han-sans-light {
+            font-family: 'Noto Sans SC', sans-serif;
+            font-weight: 300;
+        }
+        /* 标题字体 */
+        .title-font {
+            font-family: 'HanyiQhei', 'Microsoft YaHei Bold', 'SimHei', sans-serif;
+            font-weight: 700;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366F1',
+                        secondary: '#EC4899',
+                        dark: '#0F172A',
+                        card: 'rgba(30, 41, 59, 0.6)',
+                        glass: 'rgba(255, 255, 255, 0.05)'
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+    @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .card-hover {
+                transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            }
+            .card-hover:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.1), 0 10px 10px -5px rgba(99, 102, 241, 0.04);
+            }
+            .nav-card {
+                @apply relative w-full md:w-72 h-32 rounded-3xl cursor-pointer transition-all duration-500;
+                background: radial-gradient(circle at 20% 0%, rgba(129,140,248,0.45), transparent 55%),
+                            radial-gradient(circle at 80% 100%, rgba(244,114,182,0.5), transparent 55%),
+                            rgba(15,23,42,0.9);
+                box-shadow: 0 18px 45px rgba(15,23,42,0.85);
+                border: 1px solid rgba(148,163,184,0.4);
+                overflow: hidden;
+            }
+            .nav-card::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                border-radius: 9999px;
+                border: 1px solid rgba(148,163,184,0.5);
+                opacity: 0.15;
+                box-shadow: 0 0 22px rgba(129,140,248,0.75);
+                transform: scale(0.98);
+                transition: all 0.5s ease;
+                pointer-events: none;
+            }
+            .nav-card:hover::before {
+                opacity: 0.5;
+                transform: scale(1);
+            }
+            .nav-card-content {
+                @apply relative z-10 flex items-center justify-between w-full h-full px-5;
+            }
+            .nav-card-icon {
+                @apply flex items-center justify-center w-12 h-12 rounded-full;
+                background: radial-gradient(circle at 30% 0%, rgba(248,250,252,0.9), transparent 55%);
+                box-shadow: 0 12px 25px rgba(15,23,42,0.9);
+            }
+            .nav-card-text {
+                @apply flex flex-col items-start;
+            }
+            .nav-card-label {
+                @apply text-xs tracking-widest uppercase text-slate-400;
+            }
+            .nav-card-title {
+                @apply text-xl font-semibold;
+            }
+            .nav-card.active {
+                box-shadow: 0 24px 60px rgba(129,140,248,0.75);
+                border-color: rgba(129,140,248,0.85);
+            }
+            .nav-card.active::before {
+                opacity: 0.85;
+                box-shadow: 0 0 40px rgba(129,140,248,1);
+            }
+            .section-transition {
+                transition: opacity 0.5s ease, transform 0.5s ease;
+            }
+            .chart-container {
+                @apply bg-card rounded-xl px-4 md:px-5 pt-4 pb-5 card-hover;
+            }
+            .section-toggle-active {
+                @apply text-primary font-semibold border-primary bg-white/5;
+            }
+            .chart-title {
+                @apply text-base md:text-lg font-semibold mb-3 flex items-center;
+            }
+            .section-bg {
+                position: relative;
+                background-image: url('images/背景.gif');
+                background-size: cover;
+                background-position: center;
+                background-repeat: no-repeat;
+                background-attachment: fixed;
+            }
+            .section-bg::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: rgba(15, 23, 42, 0.75);
+                z-index: 0;
+            }
+            .section-bg > * {
+                position: relative;
+                z-index: 1;
+            }
+            /* 高级标题样式 */
+            .premium-title {
+                font-family: 'HanyiQhei', 'Microsoft YaHei Bold', 'SimHei', sans-serif;
+                font-weight: 700;
+                letter-spacing: 0.2em;
+                text-align: center;
+                position: relative;
+                padding: 1.25rem 0;
+                background: linear-gradient(135deg, #a78bfa, #ec4899, #f472b6);
+                background-clip: text;
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                filter: drop-shadow(0 0 12px rgba(139, 92, 246, 0.6)) drop-shadow(0 0 24px rgba(236, 72, 153, 0.4));
+            }
+            .premium-title::before,
+            .premium-title::after {
+                content: '';
+                position: absolute;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 60%;
+                height: 1px;
+                background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.6), transparent);
+            }
+            .premium-title::before {
+                top: 0;
+            }
+            .premium-title::after {
+                bottom: 0;
+            }
+            /* 高级按钮样式 - 增强切换按钮的视觉突出度 */
+            .premium-button {
+                font-family: 'Noto Sans SC', sans-serif;
+                font-weight: 300;
+                position: relative;
+                padding: 0.7rem 1.6rem;
+                border: 2px solid rgba(139, 92, 246, 0.55);
+                background: linear-gradient(135deg, rgba(139, 92, 246, 0.12), rgba(236, 72, 153, 0.12));
+                border-radius: 9999px;
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                backdrop-filter: blur(10px);
+                box-shadow: 0 3px 10px rgba(139, 92, 246, 0.2);
+                font-size: 0.9rem;
+                min-width: 110px;
+                text-align: center;
+            }
+            .premium-button::before {
+                content: '';
+                position: absolute;
+                inset: -2px;
+                border-radius: 9999px;
+                background: linear-gradient(135deg, rgba(139, 92, 246, 0.6), rgba(236, 72, 153, 0.6));
+                opacity: 0;
+                transition: opacity 0.3s ease;
+                z-index: -1;
+            }
+            /* 人民生活按钮右侧的双箭头 */
+            .premium-button.toggle-right::after {
+                content: '⇄';
+                position: absolute;
+                right: -24px;
+                top: 50%;
+                transform: translateY(-50%);
+                font-size: 0.7rem;
+                color: rgba(139, 92, 246, 0.5);
+                opacity: 0.7;
+                transition: all 0.3s ease;
+                font-weight: 600;
+            }
+            /* 文化教育按钮左侧的双箭头 */
+            .premium-button.toggle-left::after {
+                content: '⇄';
+                position: absolute;
+                left: -24px;
+                top: 50%;
+                transform: translateY(-50%);
+                font-size: 0.7rem;
+                color: rgba(139, 92, 246, 0.5);
+                opacity: 0.7;
+                transition: all 0.3s ease;
+                font-weight: 600;
+            }
+            @media (max-width: 768px) {
+                .premium-button.toggle-right::after,
+                .premium-button.toggle-left::after {
+                    display: none;
+                }
+            }
+            .premium-button:hover {
+                background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(236, 72, 153, 0.2));
+                border-color: rgba(139, 92, 246, 0.8);
+                border-width: 2.5px;
+                transform: translateY(-2px) scale(1.05);
+                box-shadow: 0 6px 20px rgba(139, 92, 246, 0.35);
+                color: rgba(255, 255, 255, 0.95);
+            }
+            .premium-button:hover::before {
+                opacity: 1;
+            }
+            .premium-button.toggle-right:hover::after,
+            .premium-button.toggle-left:hover::after {
+                opacity: 1;
+                color: rgba(139, 92, 246, 0.8);
+                transform: translateY(-50%) scale(1.2);
+            }
+            .premium-button.active {
+                background: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(236, 72, 153, 0.25));
+                border-color: rgba(196, 181, 253, 0.9);
+                border-width: 2.5px;
+                color: rgba(255, 255, 255, 1);
+                box-shadow: 0 0 25px rgba(139, 92, 246, 0.5), inset 0 0 15px rgba(139, 92, 246, 0.2);
+                font-weight: 400;
+            }
+            .premium-button.active::before {
+                opacity: 1;
+            }
+            .premium-button.toggle-right.active::after,
+            .premium-button.toggle-left.active::after {
+                opacity: 1;
+                color: rgba(196, 181, 253, 0.9);
+            }
+        }
+    </style>
+</head>
+<body class="text-white min-h-screen font-inter overflow-x-hidden" style="background-image: url('images/背景.gif'); background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed; position: relative;">
+    <!-- 页面背景遮罩层，确保内容可读性 -->
+    <div style="position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); z-index: 0; pointer-events: none;"></div>
+    <div style="position: relative; z-index: 1;">
+    <!-- 顶部标题 + 左右切换文字同一行 -->
+    <header class="py-4 px-4 relative overflow-hidden">
+        <div class="absolute inset-0 bg-primary/10 blur-3xl -z-10"></div>
+        <div class="container mx-auto max-w-6xl flex items-center justify-center gap-3 md:gap-4 px-4">
+            <!-- 左侧：人民生活 -->
+            <span 
+                class="section-toggle premium-button toggle-right active inline-flex items-center justify-center text-slate-200 cursor-pointer whitespace-nowrap"
+                data-target="life"
+            >
+                人民生活
+            </span>
+
+            <!-- 中间：主标题（高级艺术化） -->
+            <div class="text-center mx-2 md:mx-4">
+                <h2 class="premium-title text-3xl md:text-5xl whitespace-nowrap">
+                    数载民生·智显黔程
+                </h2>
+            </div>
+
+            <!-- 右侧：文化教育 -->
+            <span 
+                class="section-toggle premium-button toggle-left inline-flex items-center justify-center text-slate-200 cursor-pointer whitespace-nowrap"
+                data-target="education"
+            >
+                文化教育
+            </span>
+        </div>
+    </header>
+
+    <!-- 人民生活板块：仪表盘式布局 -->
+    <section id="life" class="container mx-auto px-4 py-6 section-transition">
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+            <!-- 人均可支配收入 -->
+            <div class="chart-container col-span-1">
+                <h3 class="chart-title">
+                    <i class="fa fa-line-chart text-primary mr-2"></i>
+                    人均可支配收入
+                </h3>
+                <div class="h-72 xl:h-64" id="incomeWithGdpChart"></div>
+            </div>
+
+            <!-- 全民共享幸福生活动图 -->
+            <div class="chart-container col-span-1 flex flex-col">
+                <h3 class="chart-title">
+                    <i class="fa fa-play-circle text-primary mr-2"></i>
+                    全民共享幸福生活
+                </h3>
+                <div class="relative w-full h-72 xl:h-64 rounded-xl overflow-hidden group bg-gradient-to-br from-slate-800/60 via-slate-900/80 to-slate-800/60">
+                    <img 
+                        class="w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-700 ease-out"
+                        src="images/全民共享幸福生活.gif"
+                        alt="全民共享幸福生活"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent pointer-events-none"></div>
+                    <div class="absolute left-4 bottom-4 space-y-1">
+                        <div class="inline-flex items-center px-3 py-1 rounded-full bg-black/60 text-xs tracking-wide uppercase">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-2 animate-pulse"></span>
+                            实时 · 民生画卷
+                        </div>
+                        <p class="text-sm text-slate-200 max-w-md">
+                            以动态图景串联贵州城乡，展现全民共享幸福生活的鲜活瞬间。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 农村居民末耐消费品拥有量 -->
+            <div class="chart-container col-span-1">
+                <h3 class="chart-title">
+                    <i class="fa fa-home text-primary mr-2"></i>
+                    农村居民末耐消费品拥有量
+                </h3>
+                <div class="h-72 xl:h-64" id="durablesChart"></div>
+            </div>
+
+            <!-- 主要食品消费量 -->
+            <div class="chart-container col-span-1">
+                <h3 class="chart-title">
+                    <i class="fa fa-cutlery text-primary mr-2"></i>
+                    主要食品消费量
+                </h3>
+                <div class="h-72 xl:h-64" id="foodWithPriceChart"></div>
+            </div>
+
+            <!-- 城乡居民平均每百户消费品拥有量 -->
+            <div class="chart-container col-span-1">
+                <h3 class="chart-title">
+                    <i class="fa fa-shopping-cart text-primary mr-2"></i>
+                    城乡居民平均每百户消费品拥有量
+                </h3>
+                <div class="h-72 xl:h-64" id="purchasesChart"></div>
+            </div>
+
+            <!-- 居民消费支出结构变化 -->
+            <div class="chart-container col-span-1">
+                <h3 class="chart-title">
+                    <i class="fa fa-pie-chart text-primary mr-2"></i>
+                    居民消费支出结构变化
+                </h3>
+                <div class="h-72 xl:h-64" id="consumptionIndustryChart"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 文化教育板块：仪表盘式布局 -->
+    <section id="education" class="container mx-auto px-4 py-6 section-transition hidden">
+        <!-- 第一行：教育经费 · 招生人数 · 少儿图书（同等大小，标题统一缩小） -->
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 mb-6">
+            <!-- 教育经费情况 -->
+            <div class="chart-container">
+                <h3 class="chart-title">
+                    <i class="fa fa-university text-secondary mr-2"></i>
+                    教育经费情况
+                </h3>
+                <div class="h-72 xl:h-64" id="educationFundChart"></div>
+            </div>
+            
+            <!-- 2023年学校招生人数 -->
+            <div class="chart-container">
+                <h3 class="chart-title">
+                    <i class="fa fa-graduation-cap text-secondary mr-2"></i>
+                    2023年学校招生人数(万人)
+                </h3>
+                <div class="h-72 xl:h-64" id="enrollmentChart"></div>
+            </div>
+
+            <!-- 少年儿童图书出版情况 -->
+            <div class="chart-container">
+                <h3 class="chart-title">
+                    <i class="fa fa-book text-secondary mr-2"></i>
+                    少年儿童图书出版情况
+                </h3>
+                <div class="h-72 xl:h-64" id="bookChart"></div>
+            </div>
+        </div>
+
+        <!-- 第二行：文化机构 · 地图（放大）· 专利 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- 文化机构数据（较小） -->
+            <div class="chart-container md:col-span-1 xl:col-span-1">
+                <h3 class="chart-title">
+                    <i class="fa fa-building text-secondary mr-2"></i>
+                    文化机构数据
+                </h3>
+                <div class="h-80 xl:h-80" id="cultureInstitutionChart"></div>
+            </div>
+            
+            <!-- 2024年各地区学生在校人数（中间放大，占更大宽度） -->
+            <div class="chart-container md:col-span-2 xl:col-span-2">
+                <h3 class="chart-title">
+                    <i class="fa fa-map-marker text-secondary mr-2"></i>
+                    2024年各地区学生在校人数
+                </h3>
+                <div class="h-80 xl:h-80" id="studentMapChart"></div>
+            </div>
+
+            <!-- 近三年省级科技成果发展（较小，与文化机构图同宽同高） -->
+            <div class="chart-container md:col-span-1 xl:col-span-1">
+                <h3 class="chart-title">
+                    <i class="fa fa-lightbulb-o text-secondary mr-2"></i>
+                    近三年省级科技成果发展
+                </h3>
+                <div class="h-80 xl:h-80" id="patentChart"></div>
+            </div>
+        </div>
+        
+    </section>
+
+    <script>
+        // 板块切换功能（通过顶部"人民生活 / 文化教育"文字切换）
+        const navCards = document.querySelectorAll('.section-toggle');
+        const sections = document.querySelectorAll('section[id]');
+        
+        navCards.forEach(card => {
+            card.addEventListener('click', function() {
+                const target = this.getAttribute('data-target');
+                
+                // 更新导航状态
+                navCards.forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+                
+                // 隐藏所有板块
+                sections.forEach(section => {
+                    section.classList.add('hidden');
+                    section.classList.add('opacity-0');
+                    section.classList.add('translate-y-8');
+                });
+                
+                // 显示目标板块并添加动画
+                const targetSection = document.getElementById(target);
+                targetSection.classList.remove('hidden');
+                setTimeout(() => {
+                    targetSection.classList.remove('opacity-0');
+                    targetSection.classList.remove('translate-y-8');
+                    // 触发图表重绘
+                    resizeAllCharts();
+                }, 50);
+            });
+        });
+
+        // 图表实例存储
+        const charts = {};
+
+        // 初始化所有图表
+        document.addEventListener('DOMContentLoaded', function() {
+            initLifeCharts();
+            initEducationCharts();
+        });
+
+        // 人民生活板块图表（根据提供数据优化升级）
+        function initLifeCharts() {
+            // 1. 人均可支配收入（折线+双柱，2015-2024）
+            charts.incomeWithGdpChart = echarts.init(document.getElementById('incomeWithGdpChart'));
+            const incomeData = {
+                years: ['2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024'],
+                all:   [13697, 15121, 16704, 18430, 20397, 21795, 23996, 25508, 27098, 28561],
+                urban: [24580, 26743, 29080, 31592, 34404, 36096, 39211, 41086, 42772, 44558],
+                rural: [ 7387,  8090,  8869,  9716, 10756, 11642, 12856, 13707, 14817, 15856]
+            };
+            charts.incomeWithGdpChart.setOption({
+                backgroundColor: 'transparent',
+                tooltip: {
+                    trigger: 'axis',
+                    backgroundColor: 'rgba(15,23,42,0.92)',
+                    borderColor: 'rgba(148,163,184,0.3)',
+                    borderWidth: 1,
+                    padding: 12,
+                    extraCssText: 'backdrop-filter:blur(10px);box-shadow:0 18px 45px rgba(15,23,42,0.65);border-radius:14px;',
+                    textStyle: {
+                        color: '#E5E7EB',
+                        fontSize: 12
+                    },
+                    axisPointer: {
+                        type: 'cross',
+                        crossStyle: { color: '#64748B' }
+                    },
+                    formatter: params => {
+                        const year = params[0].axisValue;
+                        let html = `<div style="font-weight:600;font-size:13px;margin-bottom:6px;color:#F9FAFB;">${year} 年人均可支配收入</div>`;
+                        params.forEach(p => {
+                            const marker = p.marker;
+                            html += `<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0;">
+                                <span style="display:flex;align-items:center;gap:6px;">
+                                    ${marker}
+                                    <span style="color:#CBD5F5;">${p.seriesName}</span>
+                                </span>
+                                <span style="font-variant-numeric:tabular-nums;"><span style="color:#E5E7EB;">${p.value.toLocaleString()}</span><span style="color:#64748B;margin-left:4px;">元</span></span>
+                            </div>`;
+                        });
+                        const allIndex = params.findIndex(p => p.seriesName === '全体居民');
+                        if (allIndex >= 0 && allIndex > 0) {
+                            const prev = params[allIndex - 1] || params[allIndex];
+                            const growth = prev && prev.dataIndex !== undefined && prev.dataIndex < incomeData.all.length - 1
+                                ? ((incomeData.all[prev.dataIndex + 1] - incomeData.all[prev.dataIndex]) / incomeData.all[prev.dataIndex] * 100).toFixed(1)
+                                : null;
+                            if (growth) {
+                                html += `<div style="margin-top:6px;padding-top:6px;border-top:1px solid rgba(51,65,85,0.9);font-size:11px;color:#9CA3AF;">
+                                    全体居民收入较上年增长 <span style="color:#FBBF24;">${growth}%</span>
+                                </div>`;
+                            }
+                        }
+                        return html;
+                    }
+                },
+                legend: { 
+                    data: ['全体居民', '城镇居民', '农村居民'],
+                    textStyle: { color: '#fff' },
+                    top: 8,
+                    right: 10,
+                    itemWidth: 12,
+                    itemHeight: 8
+                },
+                grid: { left: '3%', right: '4%', bottom: '6%', top: 32, containLabel: true },
+                xAxis: {
+                    type: 'category',
+                    data: incomeData.years,
+                    axisLine: { lineStyle: { color: '#64748B' } },
+                    axisLabel: { color: '#94A3B8' }
+                },
+                yAxis: [
+                    {
+                        type: 'value',
+                        name: '收入(元)',
+                        nameTextStyle: { color: '#94A3B8' },
+                        axisLine: { lineStyle: { color: '#64748B' } },
+                        axisLabel: { color: '#94A3B8' },
+                        splitLine: { lineStyle: { color: 'rgba(100, 116, 139, 0.2)' } }
+                    }
+                ],
+                series: [
+                    {
+                        name: '城镇居民',
+                        type: 'bar',
+                        data: incomeData.urban,
+                        barWidth: 12,
+                        itemStyle: { 
+                            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                                { offset: 0, color: '#6366F1' },
+                                { offset: 1, color: 'rgba(99,102,241,0.25)' }
+                            ])
+                        },
+                        emphasis: {
+                            itemStyle: {
+                                shadowBlur: 12,
+                                shadowColor: 'rgba(129, 140, 248, 0.7)'
+                            }
+                        }
+                    },
+                    {
+                        name: '农村居民',
+                        type: 'bar',
+                        data: incomeData.rural,
+                        barWidth: 12,
+                        itemStyle: { 
+                            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                                { offset: 0, color: '#22D3EE' },
+                                { offset: 1, color: 'rgba(34,211,238,0.25)' }
+                            ])
+                        },
+                        emphasis: {
+                            itemStyle: {
+                                shadowBlur: 12,
+                                shadowColor: 'rgba(45,212,191,0.7)'
+                            }
+                        }
+                    },
+                    {
+                        name: '全体居民',
+                        type: 'line',
+                        data: incomeData.all,
+                        smooth: true,
+                        symbol: 'circle',
+                        symbolSize: 7,
+                        lineStyle: { color: '#F97316', width: 3 },
+                        itemStyle: { color: '#FDBA74', borderColor: '#0F172A', borderWidth: 1.5 },
+                        areaStyle: {
+                            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                                { offset: 0, color: 'rgba(248, 250, 252, 0.15)' },
+                                { offset: 1, color: 'rgba(15, 23, 42, 0)' }
+                            ])
+                        }
+                    }
+                ]
+            });
+
+            // 2. 农村居民末耐消费品拥有量（倒金字塔）
+charts.durablesChart = echarts.init(document.getElementById('durablesChart'));
+const durablesData = [
+    { name: '移动电话', 2020: 245.4, 2022: 313.8 },
+    { name: '彩色电视机', 2020: 101.8, 2022: 92.2 },
+    { name: '洗衣机', 2020: 85.5, 2022: 96.2 },
+    { name: '电冰箱', 2020: 69.2, 2022: 98.4 },
+    { name: '家用汽车', 2020: 9.2, 2022: 25.9 }
+];
+charts.durablesChart.setOption({
+    backgroundColor: 'rgba(30, 41, 59, 0.4)',
+    tooltip: { 
+        trigger: 'item',
+        backgroundColor: 'rgba(15, 23, 42, 0.9)',
+        borderColor: '#6366F1',
+        borderWidth: 1,
+        textStyle: { color: '#fff' }
+    },
+    legend: { 
+        data: ['2020年', '2022年'],
+        textStyle: { color: '#fff' },
+        top: 10
+    },
+    grid: { left: '15%', right: '5%', containLabel: true },
+    xAxis: [
+        {
+            type: 'value',
+            position: 'top',
+            axisLine: { lineStyle: { color: '#64748B' } },
+            axisLabel: { color: '#94A3B8' },
+            splitLine: { show: false }
+        },
+        {
+            type: 'value',
+            position: 'bottom',
+            axisLine: { lineStyle: { color: '#64748B' } },
+            axisLabel: { color: '#94A3B8' },
+            splitLine: { show: false }
+        }
+    ],
+    yAxis: {
+        type: 'category',
+        data: durablesData.map(item => item.name),
+        axisLine: { show: false },
+        axisLabel: { color: '#94A3B8' },
+        splitLine: { show: false }
+    },
+    series: [
+        {
+            name: '2022年',
+            type: 'bar',
+            xAxisIndex: 0,
+            data: durablesData.map(item => item[2022]),
+            itemStyle: { 
+                color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
+                    { offset: 0, color: '#90F1EF' },
+                    { offset: 1, color: '#11F3FF' }
+                ])
+            },
+            emphasis: {
+                itemStyle: { 
+                    shadowBlur: 18, 
+                    shadowColor: 'rgba(249, 115, 22, 0.6)',
+                    borderColor: '#FFE08A',
+                    borderWidth: 2
+                }
+            }
+        },
+        {
+            name: '2020年',
+            type: 'bar',
+            xAxisIndex: 1,
+            data: durablesData.map(item => item[2020]),
+            itemStyle: { 
+                color: new echarts.graphic.LinearGradient(1, 0, 0, 0, [
+                    { offset: 0, color: '#D0448E' },
+                    { offset: 1, color: '#FF6F61' }
+                ])
+            },
+            emphasis: {
+                itemStyle: { 
+                    shadowBlur: 18, 
+                    shadowColor: 'rgba(14,165,233,0.5)',
+                    borderColor: '#7DD3FC',
+                    borderWidth: 2
+                }
+            }
+        }
+    ]
+});
+
+            // 3. 主要食品消费量（多品类多年份折线）
+            charts.foodWithPriceChart = echarts.init(document.getElementById('foodWithPriceChart'));
+            const foodYears = ['2015','2016','2017','2018','2019','2020','2021','2022','2023'];
+            const foodSeries = [
+                { name: '粮食', data: [135.8,129.5,121.1,111.3,108.9,119.3,132.8,121.2,122.2] },
+                { name: '食用油', data: [8.7,8.6,8.2,6.6,6.6,8.1,8.4,8.1,8.0] },
+                { name: '蔬菜及食用菌', data: [90.9,89.2,85.1,75.2,73.6,79.4,88.9,81.0,83.7] },
+                { name: '肉类', data: [32.5,30.9,30.5,31.7,28.6,24.7,31.2,33.9,33.8] },
+                { name: '禽类', data: [5.1,5.4,5.0,4.6,5.6,6.6,6.9,6.9,7.0] },
+                { name: '水产品', data: [2.2,2.4,2.4,2.2,2.8,3.0,3.5,3.6,3.7] },
+                { name: '蛋类', data: [4.4,4.3,4.2,3.4,3.7,4.8,4.8,5.2,5.2] },
+                { name: '奶类', data: [5.3,5.5,5.4,4.4,4.6,5.1,6.4,6.7,6.7] },
+                { name: '鲜瓜果', data: [27.8,27.9,28.6,30.0,31.6,30.6,38.1,36.8,39.3] },
+                { name: '食糖', data: [1.0,1.0,1.0,0.8,0.7,0.8,0.9,0.9,1.0] }
+            ];
+            charts.foodWithPriceChart.setOption({
+                tooltip: { 
+                    trigger: 'axis', 
+                    axisPointer: { type: 'line' },
+                    backgroundColor: 'rgba(15,23,42,0.9)',
+                    borderColor: 'rgba(148,163,184,0.4)',
+                    borderWidth: 1,
+                    padding: 10,
+                    extraCssText: 'backdrop-filter:blur(10px);border-radius:12px;',
+                    textStyle: { color: '#E5E7EB', fontSize: 11 }
+                },
+                legend: { 
+                    data: foodSeries.map(s => s.name),
+                    textStyle: { color: '#fff' },
+                    type: 'scroll',
+                    bottom: 0
+                },
+                grid: { left: '3%', right: '4%', bottom: '20%', containLabel: true },
+                xAxis: {
+                    type: 'category',
+                    data: foodYears,
+                    axisLine: { lineStyle: { color: '#64748B' } },
+                    axisLabel: { color: '#94A3B8' }
+                },
+                yAxis: [
+                    {
+                        type: 'value',
+                        name: '人均消费量(千克)',
+                        nameTextStyle: { color: '#94A3B8' },
+                        axisLine: { lineStyle: { color: '#64748B' } },
+                        axisLabel: { color: '#94A3B8' },
+                        splitLine: { lineStyle: { color: 'rgba(100, 116, 139, 0.2)' } }
+                    }
+                ],
+                series: foodSeries.map((s, idx) => ({
+                    name: s.name,
+                    type: 'line',
+                    smooth: true,
+                    symbol: 'circle',
+                    symbolSize: 4,
+                    lineStyle: { width: 2 },
+                    itemStyle: { borderWidth: 1, borderColor: '#020617' },
+                    emphasis: { focus: 'series' },
+                    data: s.data,
+                    color: ['#F97316','#22C55E','#38BDF8','#A855F7','#EC4899','#EAB308','#4ADE80','#2DD4BF','#60A5FA','#F472B6'][idx % 10]
+                }))
+            });
+
+           // 4. 城乡居民主要购买物品（南丁格尔玫瑰图）
+            charts.purchasesChart = echarts.init(document.getElementById('purchasesChart'));
+            const purchasesData = {
+                categories: ['食品', '服装', '家电', '数码产品', '交通工具', '住房'],
+                urban: [35, 15, 12, 10, 18, 20],
+                rural: [45, 12, 8, 5, 10, 15]
+            };
+            charts.purchasesChart.setOption({
+                tooltip: { trigger: 'item' },
+                legend: { 
+                    data: [
+                        { name: '城镇居民', icon: 'roundRect', itemStyle: { color: '#6366F1' } },
+                        { name: '农村居民', icon: 'roundRect', itemStyle: { color: '#EC4899' } }
+                    ],
+                    textStyle: { color: '#fff' }
+                },
+                polar: [
+                    {
+                        center: ['25%', '50%'],
+                        radius: ['30%', '80%']
+                    },
+                    {
+                        center: ['75%', '50%'],
+                        radius: ['30%', '80%']
+                    }
+                ],
+                angleAxis: [
+                    {
+                        type: 'category',
+                        data: purchasesData.categories,
+                        polarIndex: 0,
+                        axisLine: { lineStyle: { color: '#64748B' } },
+                        axisLabel: { color: '#94A3B8' }
+                    },
+                    {
+                        type: 'category',
+                        data: purchasesData.categories,
+                        polarIndex: 1,
+                        axisLine: { lineStyle: { color: '#64748B' } },
+                        axisLabel: { color: '#94A3B8' }
+                    }
+                ],
+                radiusAxis: [
+                    {
+                        polarIndex: 0,
+                        axisLine: { lineStyle: { color: '#64748B' } },
+                        axisLabel: { color: '#94A3B8' }
+                    },
+                    {
+                        polarIndex: 1,
+                        axisLine: { lineStyle: { color: '#64748B' } },
+                        axisLabel: { color: '#94A3B8' }
+                    }
+                ],
+                series: [
+                    {
+                        name: '城镇居民',
+                        type: 'bar',
+                        coordinateSystem: 'polar',
+                        polarIndex: 0,
+                        data: purchasesData.urban,
+                        itemStyle: { 
+                            color: function(params) {
+                                return ['#6366F1', '#818CF8', '#A5B4FC', '#C7D2FE', '#DDD6FE', '#EEF2FF'][params.dataIndex];
+                            }
+                        }
+                    },
+                    {
+                        name: '农村居民',
+                        type: 'bar',
+                        coordinateSystem: 'polar',
+                        polarIndex: 1,
+                        data: purchasesData.rural,
+                        itemStyle: { 
+                            color: function(params) {
+                                return ['#EC4899', '#F472B6', '#F9A8D4', '#FBCFE8', '#FCE7F3', '#FFECF5'][params.dataIndex];
+                            }
+                        }
+                    }
+                ]
+            });
+
+            // 6. 居民消费支出结构变化（环形嵌套饼图，2020 vs 2022）
+            charts.consumptionIndustryChart = echarts.init(document.getElementById('consumptionIndustryChart'));
+            const consumptionStructureData = {
+                2020: {
+                    main: [
+                        { 
+                            name: '基本生活', value: 65, 
+                            sub: [
+                                { name: '食品', value: 30 },
+                                { name: '衣着', value: 8 },
+                                { name: '居住', value: 27 }
+                            ]
+                        },
+                        { 
+                            name: '发展型消费', value: 25,
+                            sub: [
+                                { name: '教育文化', value: 12 },
+                                { name: '医疗保健', value: 8 },
+                                { name: '交通通信', value: 5 }
+                            ]
+                        },
+                        { 
+                            name: '享受型消费', value: 10,
+                            sub: [
+                                { name: '娱乐', value: 6 },
+                                { name: '其他', value: 4 }
+                            ]
+                        }
+                    ]
+                },
+                2022: {
+                    main: [
+                        { 
+                            name: '基本生活', value: 60, 
+                            sub: [
+                                { name: '食品', value: 28 },
+                                { name: '衣着', value: 7 },
+                                { name: '居住', value: 25 }
+                            ]
+                        },
+                        { 
+                            name: '发展型消费', value: 30,
+                            sub: [
+                                { name: '教育文化', value: 14 },
+                                { name: '医疗保健', value: 9 },
+                                { name: '交通通信', value: 7 }
+                            ]
+                        },
+                        { 
+                            name: '享受型消费', value: 10,
+                            sub: [
+                                { name: '娱乐', value: 7 },
+                                { name: '其他', value: 3 }
+                            ]
+                        }
+                    ]
+                }
+            };
+
+            // 工具函数：将分层数据拆成主类别和子类别
+            const getConsumptionPieData = (year) => {
+                return {
+                    main: consumptionStructureData[year].main.map(item => ({
+                        name: item.name,
+                        value: item.value
+                    })),
+                    sub: consumptionStructureData[year].main.flatMap(item => 
+                        item.sub.map(sub => ({
+                            name: sub.name,
+                            value: sub.value,
+                            parent: item.name
+                        }))
+                    )
+                };
+            };
+
+            const csData2020 = getConsumptionPieData(2020);
+            const csData2022 = getConsumptionPieData(2022);
+
+            // 配色方案
+            const mainColors2020 = ['#4F46E5', '#6366F1', '#818CF8'];
+            const subColors2020 = ['#4F46E5', '#5B5FFF', '#6366F1', '#7275F5', '#818CF8', '#909EF0', '#9FB2F8', '#AFB6F0'];
+            const mainColors2022 = ['#EC4899', '#F472B6', '#F9A8D4'];
+            const subColors2022 = ['#EC4899', '#F05A9F', '#F472B6', '#F78ACA', '#F9A8D4', '#FBCFE8', '#FCE7F3', '#FFECF5'];
+
+            charts.consumptionIndustryChart.setOption({
+                backgroundColor: 'rgba(30, 41, 59, 0.4)',
+                tooltip: { 
+                    trigger: 'item',
+                    backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                    borderColor: '#6366F1',
+                    borderWidth: 1,
+                    textStyle: { color: '#fff' },
+                    formatter: '{a} <br/>{b}: {c}% ({d}%)'
+                },
+                legend: { 
+                    data: [...new Set([
+                        ...csData2020.main.map(item => item.name),
+                        ...csData2020.sub.map(item => item.name)
+                    ])],
+                    textStyle: { color: '#fff' },
+                    bottom: 0,
+                    itemWidth: 14,
+                    itemHeight: 14,
+                    itemGap: 15,
+                    type: 'scroll'
+                },
+                series: [
+                    // 2020 年外环
+                    {
+                        name: '2020年消费结构',
+                        type: 'pie',
+                        radius: ['55%', '70%'],
+                        center: ['25%', '50%'],
+                        avoidLabelOverlap: true,
+                        label: { 
+                            show: true,
+                            position: 'outside',
+                            color: '#fff',
+                            formatter: '{b}: {c}%',
+                            fontSize: 11
+                        },
+                        labelLine: { 
+                            show: true,
+                            length: 10,
+                            length2: 6,
+                            lineStyle: { color: '#94A3B8' }
+                        },
+                        data: csData2020.main,
+                        itemStyle: {
+                            color: function(params) {
+                                return mainColors2020[params.dataIndex];
+                            },
+                            borderColor: '#1E293B',
+                            borderWidth: 2
+                        },
+                        emphasis: {
+                            itemStyle: {
+                                shadowBlur: 15,
+                                shadowColor: 'rgba(99, 102, 241, 0.6)',
+                                borderColor: '#fff',
+                                borderWidth: 2
+                            },
+                            label: {
+                                fontSize: 14,
+                                fontWeight: 'bold'
+                            }
+                        }
+                    },
+                    // 2020 年内环
+                    {
+                        name: '2020年消费明细',
+                        type: 'pie',
+                        radius: ['38%', '50%'],
+                        center: ['25%', '50%'],
+                        avoidLabelOverlap: true,
+                        label: { 
+                            show: false
+                        },
+                        labelLine: { show: false },
+                        data: csData2020.sub,
+                        itemStyle: {
+                            color: function(params) {
+                                return subColors2020[params.dataIndex];
+                            },
+                            borderColor: '#1E293B',
+                            borderWidth: 1
+                        },
+                        emphasis: {
+                            itemStyle: {
+                                shadowBlur: 15,
+                                shadowColor: 'rgba(99, 102, 241, 0.6)',
+                                borderColor: '#fff',
+                                borderWidth: 2
+                            }
+                        }
+                    },
+                    // 2022 年外环
+                    {
+                        name: '2022年消费结构',
+                        type: 'pie',
+                        radius: ['55%', '70%'],
+                        center: ['75%', '50%'],
+                        avoidLabelOverlap: true,
+                        label: { 
+                            show: true,
+                            position: 'outside',
+                            color: '#fff',
+                            formatter: '{b}: {c}%',
+                            fontSize: 11
+                        },
+                        labelLine: { 
+                            show: true,
+                            length: 10,
+                            length2: 6,
+                            lineStyle: { color: '#94A3B8' }
+                        },
+                        data: csData2022.main,
+                        itemStyle: {
+                            color: function(params) {
+                                return mainColors2022[params.dataIndex];
+                            },
+                            borderColor: '#1E293B',
+                            borderWidth: 2
+                        },
+                        emphasis: {
+                            itemStyle: {
+                                shadowBlur: 15,
+                                shadowColor: 'rgba(236, 72, 153, 0.6)',
+                                borderColor: '#fff',
+                                borderWidth: 2
+                            },
+                            label: {
+                                fontSize: 14,
+                                fontWeight: 'bold'
+                            }
+                        }
+                    },
+                    // 2022 年内环
+                    {
+                        name: '2022年消费明细',
+                        type: 'pie',
+                        radius: ['38%', '50%'],
+                        center: ['75%', '50%'],
+                        avoidLabelOverlap: true,
+                        label: { 
+                            show: false
+                        },
+                        labelLine: { show: false },
+                        data: csData2022.sub,
+                        itemStyle: {
+                            color: function(params) {
+                                return subColors2022[params.dataIndex];
+                            },
+                            borderColor: '#1E293B',
+                            borderWidth: 1
+                        },
+                        emphasis: {
+                            itemStyle: {
+                                shadowBlur: 15,
+                                shadowColor: 'rgba(236, 72, 153, 0.6)',
+                                borderColor: '#fff',
+                                borderWidth: 2
+                            }
+                        }
+                    }
+                ]
+            });
+            
+        }
+
+        // 文化教育板块图表（根据提供数据重制）
+        function initEducationCharts() {
+            // 1. 教育经费情况（2015-2022）
+            charts.educationFundChart = echarts.init(document.getElementById('educationFundChart'));
+            const fundData = {
+                years: ['2015','2016','2017','2018','2019','2020','2021','2022'],
+                total: [9277347,10335342,12488005,12732768,13622935,14479368,15080783,15801330],
+                fiscal: [8039152,8909339,9790255,10712431,11585069,12443314,12782891,13268794],
+                tuition: [704880,850508,945800,1063664,1242614,1284096,1521417,1672599]
+            };
+            charts.educationFundChart.setOption({
+                tooltip: {
+                    trigger: 'axis',
+                    backgroundColor: 'rgba(15,23,42,0.92)',
+                    borderColor: 'rgba(148,163,184,0.3)',
+                    borderWidth: 1,
+                    padding: 10,
+                    textStyle: { color: '#E5E7EB', fontSize: 11 },
+                    extraCssText: 'backdrop-filter:blur(10px);border-radius:12px;',
+                    formatter: params => {
+                        const year = params[0].axisValue;
+                        const total = params.find(p => p.seriesName === '教育经费(万元)')?.value || 0;
+                        const fiscal = params.find(p => p.seriesName === '财政性经费(万元)')?.value || 0;
+                        const tuition = params.find(p => p.seriesName === '学杂费(万元)')?.value || 0;
+                        const ratio = total ? (fiscal / total * 100).toFixed(1) : '-';
+                        return [
+                            `<div style="font-weight:600;font-size:13px;margin-bottom:4px;color:#F9FAFB;">${year} 年教育经费</div>`,
+                            `<div style="display:flex;justify-content:space-between;font-size:12px;"><span style="color:#CBD5F5;">总经费</span><span style="font-variant-numeric:tabular-nums;">${total.toLocaleString()} <span style="color:#64748B;">万元</span></span></div>`,
+                            `<div style="display:flex;justify-content:space-between;font-size:12px;"><span style="color:#CBD5F5;">财政性经费</span><span style="font-variant-numeric:tabular-nums;">${fiscal.toLocaleString()} <span style="color:#64748B;">万元</span></span></div>`,
+                            `<div style="display:flex;justify-content:space-between;font-size:12px;"><span style="color:#CBD5F5;">学杂费</span><span style="font-variant-numeric:tabular-nums;">${tuition.toLocaleString()} <span style="color:#64748B;">万元</span></span></div>`,
+                            `<div style="margin-top:4px;font-size:11px;color:#9CA3AF;border-top:1px solid rgba(51,65,85,0.8);padding-top:4px;">财政性经费占总经费约 <span style="color:#FBBF24;">${ratio}%</span></div>`
+                        ].join('');
+                    }
+                },
+                legend: { 
+                    data: ['教育经费(万元)', '财政性经费(万元)', '学杂费(万元)'],
+                    textStyle: { color: '#fff', fontSize: 11 },
+                    bottom: 5,
+                    itemGap: 15,
+                    itemWidth: 14,
+                    itemHeight: 8,
+                    type: 'scroll',
+                    pageIconColor: '#94A3B8',
+                    pageIconInactiveColor: '#64748B',
+                    pageTextStyle: { color: '#94A3B8' },
+                    left: 'center'
+                },
+                grid: { left: '3%', right: '4%', bottom: '15%', top: '3%', containLabel: true },
+                xAxis: {
+                    type: 'category',
+                    data: fundData.years,
+                    axisLine: { lineStyle: { color: '#64748B' } },
+                    axisLabel: { color: '#94A3B8' }
+                },
+                yAxis: [
+                    {
+                        type: 'value',
+                        name: '经费(万元)',
+                        nameTextStyle: { color: '#94A3B8' },
+                        axisLine: { lineStyle: { color: '#64748B' } },
+                        axisLabel: { color: '#94A3B8' },
+                        splitLine: { lineStyle: { color: 'rgba(100, 116, 139, 0.2)' } }
+                    },
+                    {
+                        type: 'value',
+                        name: '占比(%)',
+                        nameTextStyle: { color: '#94A3B8' },
+                        axisLine: { lineStyle: { color: '#64748B' } },
+                        axisLabel: { color: '#94A3B8' },
+                        splitLine: { show: false }
+                    }
+                ],
+                series: [
+                    {
+                        name: '教育经费(万元)',
+                        type: 'bar',
+                        data: fundData.total,
+                        itemStyle: { color: '#EC4899' }
+                    },
+                    {
+                        name: '财政性经费(万元)',
+                        type: 'line',
+                        data: fundData.fiscal,
+                        symbol: 'circle',
+                        lineStyle: { color: '#22C55E', width: 2 },
+                        itemStyle: { color: '#22C55E' }
+                    },
+                    {
+                        name: '学杂费(万元)',
+                        type: 'line',
+                        yAxisIndex: 1,
+                        data: fundData.tuition,
+                        symbol: 'circle',
+                        lineStyle: { color: '#6366F1' },
+                        itemStyle: { color: '#6366F1' }
+                    }
+                ]
+            });
+
+            // 2. 2023年招生人数（半扇形酷炫仪表盘）
+            charts.enrollmentChart = echarts.init(document.getElementById('enrollmentChart'));
+            const gaugeData = [
+                { name: '普通高校人数', value: 25.95, year: '2023年', color: ['#3AE7C9', '#3AE7C9'] },
+                { name: '中等职业人数', value: 30.9, year: '2023年', color: ['#60A5FA', '#2563EB'] },
+                { name: '特殊教育人数', value: 0.75, year: '2023年', color: ['#F472B6', '#EC4899'] }
+            ];
+            const gaugeSeries = gaugeData.map((item, index) => ({
+                type: 'gauge',
+                startAngle: 210,
+                endAngle: -30,
+                min: 0,
+                max: index === 2 ? 2 : 40,
+                splitNumber: 4,
+                radius: '38%',
+                // 稍微拉开三个仪表之间的间距，避免重叠
+                center: [`${18 + index * 32}%`, '64%'],
+                animationDuration: 1200,
+                animationEasing: 'cubicOut',
+                axisLine: {
+                    lineStyle: {
+                        width: 12,
+                        color: [
+                            [1, new echarts.graphic.LinearGradient(0, 0, 1, 0, [
+                                { offset: 0, color: item.color[0] },
+                                { offset: 1, color: item.color[1] }
+                            ])]
+                        ],
+                        shadowBlur: 16,
+                        shadowColor: 'rgba(15,23,42,0.75)'
+                    }
+                },
+                axisTick: {
+                    length: 6,
+                    lineStyle: {
+                        color: 'rgba(255,255,255,0.3)',
+                        width: 1
+                    }
+                },
+                splitLine: {
+                    length: 12,
+                    lineStyle: {
+                        color: 'rgba(255,255,255,0.6)',
+                        width: 1
+                    }
+                },
+                axisLabel: {
+                    color: 'rgba(255,255,255,0.5)',
+                    fontSize: 8,
+                    // 刻度文字稍微向外移动，避免与内部数值重叠
+                    distance: -38
+                },
+                pointer: { 
+                    show: true,
+                    length: '68%',
+                    width: 4,
+                    // 使用半透明指针，避免完全遮挡下方数字
+                    itemStyle: { 
+                        color: 'rgba(249,250,251,0.55)',
+                        shadowBlur: 6,
+                        shadowColor: 'rgba(15,23,42,0.6)'
+                    }
+                },
+                progress: { show: true, width: 8, roundCap: true },
+                detail: {
+                    valueAnimation: true,
+                    fontSize: 16,
+                    offsetCenter: [0, '32%'],
+                    formatter: `${item.value}\n{a|${item.year}}`,
+                    rich: {
+                        a: { fontSize: 12, color: 'rgba(255,255,255,0.65)', lineHeight: 20 }
+                    },
+                    color: '#F9FAFB'
+                },
+                title: {
+                    // 标题整体上移，避免与仪表弧线重叠
+                    offsetCenter: [0, '-170%'],
+                    color: '#F1F5F9',
+                    fontSize: 13,
+                    fontWeight: 600
+                },
+                data: [{ value: item.value, name: item.name }]
+            }));
+            charts.enrollmentChart.setOption({
+                series: gaugeSeries
+            });
+
+            // 3. 文化机构数据（仅显示2024年结构占比环形图）
+            charts.cultureInstitutionChart = echarts.init(document.getElementById('cultureInstitutionChart'));
+            const institutionData = {
+                total: 2351,
+                art: 157,
+                museum: 137,
+                library: 99
+            };
+            charts.cultureInstitutionChart.setOption({
+                tooltip: { 
+                    trigger: 'item',
+                    backgroundColor: 'rgba(15,23,42,0.9)',
+                    borderColor: 'rgba(148,163,184,0.4)',
+                    borderWidth: 1,
+                    padding: 10,
+                    textStyle: { color: '#E5E7EB', fontSize: 11 },
+                    extraCssText: 'backdrop-filter:blur(10px);border-radius:12px;',
+                    formatter: '{b}: {c} ({d}%)'
+                },
+                legend: { 
+                    data: ['艺术业', '博物馆/纪念馆', '公共图书馆', '其他机构'],
+                    textStyle: { color: '#fff', fontSize: 11 },
+                    top: 5,
+                    itemGap: 15,
+                    itemWidth: 14,
+                    itemHeight: 8,
+                    left: 'center'
+                },
+                series: [
+                    // 2024 年结构占比 - 环形图（居中显示）
+                    {
+                        name: '2024年结构占比',
+                        type: 'pie',
+                        radius: ['40%', '70%'],
+                        center: ['50%', '55%'],
+                        label: {
+                            color: '#E5E7EB',
+                            formatter: '{b}\n{d}%',
+                            fontSize: 11,
+                            show: true,
+                            position: 'outside'
+                        },
+                        labelLine: {
+                            length: 15,
+                            length2: 8,
+                            lineStyle: { color: '#94A3B8', width: 1 }
+                        },
+                        data: [
+                            { value: institutionData.art, name: '艺术业' },
+                            { value: institutionData.museum, name: '博物馆/纪念馆' },
+                            { value: institutionData.library, name: '公共图书馆' },
+                            { value: Math.max(institutionData.total - (institutionData.art + institutionData.museum + institutionData.library), 0), name: '其他机构' }
+                        ],
+                        itemStyle: {
+                            borderColor: '#020617',
+                            borderWidth: 2,
+                            color: (params) => ['#6366F1','#22C55E','#F97316','#0EA5E9'][params.dataIndex]
+                        },
+                        emphasis: {
+                            itemStyle: {
+                                shadowBlur: 15,
+                                shadowColor: 'rgba(99, 102, 241, 0.6)'
+                            }
+                        }
+                    }
+                ]
+            });
+
+            // 4. 近三年省级科技成果发展趋势（2019-2021）
+            charts.patentChart = echarts.init(document.getElementById('patentChart'));
+            const patentData = {
+                years: ['2019年', '2020年', '2021年'],
+                provincialAwards: [111, 125, 119],
+                progressAwards: [73, 74, 81],
+                registry: [220, 198, 199]
+            };
+            charts.patentChart.setOption({
+                tooltip: { 
+                    trigger: 'axis',
+                    backgroundColor: 'rgba(15,23,42,0.92)',
+                    borderColor: 'rgba(148,163,184,0.4)',
+                    borderWidth: 1,
+                    padding: 12,
+                    textStyle: { color: '#E5E7EB', fontSize: 11 },
+                    extraCssText: 'backdrop-filter:blur(10px);border-radius:12px;',
+                    axisPointer: {
+                        type: 'shadow'
+                    },
+                    formatter: params => {
+                        const year = params[0].axisValue;
+                        let html = `<div style="font-weight:600;font-size:13px;margin-bottom:6px;color:#F9FAFB;">${year} 专利申请与授权</div>`;
+                        params.forEach(p => {
+                            const marker = p.marker;
+                            html += `<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0;">
+                                <span style="display:flex;align-items:center;gap:6px;">
+                                    ${marker}
+                                    <span style="color:#CBD5F5;">${p.seriesName}</span>
+                                </span>
+                                <span style="font-variant-numeric:tabular-nums;"><span style="color:#E5E7EB;">${p.value.toLocaleString()}</span><span style="color:#64748B;margin-left:4px;">项</span></span>
+                            </div>`;
+                        });
+                        return html;
+                    }
+                },
+                legend: { 
+                    data: ['省级获奖成果', '省科技进步奖', '科技成果登记数'],
+                    textStyle: { color: '#fff', fontSize: 11 },
+                    bottom: 0,
+                    left: 'center',
+                    itemGap: 20,
+                    itemWidth: 16,
+                    itemHeight: 10,
+                    icon: 'roundRect',
+                    backgroundColor: 'rgba(15,23,42,0.65)',
+                    borderRadius: 9999,
+                    padding: [6, 12]
+                },
+                grid: {
+                    left: '3%',
+                    right: '4%',
+                    top: 40,
+                    bottom: 60,
+                    containLabel: true
+                },
+                xAxis: {
+                    type: 'category',
+                    data: patentData.years,
+                    axisLine: { lineStyle: { color: '#64748B' } },
+                    axisLabel: { color: '#94A3B8' }
+                },
+                yAxis: {
+                    type: 'value',
+                    name: '专利数量(项)',
+                    nameTextStyle: { color: '#94A3B8' },
+                    axisLine: { lineStyle: { color: '#64748B' } },
+                    axisLabel: { color: '#94A3B8' },
+                    splitLine: { lineStyle: { color: 'rgba(100, 116, 139, 0.2)' } }
+                },
+                series: [
+                    {
+                        name: '省级获奖成果',
+                        type: 'line',
+                        data: patentData.provincialAwards,
+                        smooth: true,
+                        symbol: 'circle',
+                        symbolSize: 8,
+                        lineStyle: { color: '#F97316', width: 3 },
+                        itemStyle: { color: '#F97316', borderColor: '#0F172A', borderWidth: 1.5 },
+                        areaStyle: {
+                            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                                { offset: 0, color: 'rgba(249,115,22,0.18)' },
+                                { offset: 1, color: 'rgba(249,115,22,0)' }
+                            ])
+                        },
+                        z: 3
+                    },
+                    {
+                        name: '省科技进步奖',
+                        type: 'line',
+                        data: patentData.progressAwards,
+                        smooth: true,
+                        symbol: 'circle',
+                        symbolSize: 8,
+                        lineStyle: { color: '#22D3EE', width: 3 },
+                        itemStyle: { color: '#22D3EE', borderColor: '#0F172A', borderWidth: 1.5 },
+                        areaStyle: {
+                            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                                { offset: 0, color: 'rgba(34,211,238,0.18)' },
+                                { offset: 1, color: 'rgba(34,211,238,0)' }
+                            ])
+                        },
+                        z: 2
+                    },
+                    {
+                        name: '科技成果登记数',
+                        type: 'line',
+                        data: patentData.registry,
+                        smooth: true,
+                        symbol: 'circle',
+                        symbolSize: 8,
+                        lineStyle: { color: '#A855F7', width: 3 },
+                        itemStyle: { color: '#A855F7', borderColor: '#0F172A', borderWidth: 1.5 },
+                        areaStyle: {
+                            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                                { offset: 0, color: 'rgba(168,85,247,0.18)' },
+                                { offset: 1, color: 'rgba(168,85,247,0)' }
+                            ])
+                        },
+                        z: 1
+                    }
+                ]
+            });
+
+            // 5. 少年儿童图书出版情况（2015-2023，多轴）
+charts.bookChart = echarts.init(document.getElementById('bookChart'));
+const bookData = {
+    years: ['2015','2016','2017','2018','2019','2020','2021','2022','2023'],
+    childKinds: [41,101,78,69,372,272,229,356,315],
+    textKinds: [101,92,118,122,109,98,95,86,72],
+    childCopies: [155,147,104,277,3722,2005,1839,2066,1279],
+    textCopies: [7397,5966,6319,6625,6696,7853,8055,8141,8246],
+    childSheets: [4559,11741,6332,14915,127767,73927,55529,54046,37878],
+    textSheets: [519019,440176,457887,468250,478820,553429,573671,590145,589085]
+};
+charts.bookChart.setOption({
+    tooltip: { 
+        trigger: 'axis',
+        backgroundColor: 'rgba(15,23,42,0.92)',
+        borderColor: 'rgba(148,163,184,0.4)',
+        borderWidth: 1,
+        padding: 10,
+        textStyle: { color: '#E5E7EB', fontSize: 11 },
+        extraCssText: 'backdrop-filter:blur(10px);border-radius:12px;'
+    },
+    legend: { 
+        data: ['儿童读物种数','课本种数','儿童读物印数(万册)','课本印数(万册)','儿童读物印张(千印张)','课本印张(千印张)'],
+        textStyle: { color: '#fff' },
+        type: 'scroll',
+        bottom: 0
+    },
+    grid: { left: '3%', right: '4%', top: '8%', bottom: '18%', containLabel: true },
+    xAxis: {
+        type: 'category',
+        data: bookData.years,
+        axisLine: { lineStyle: { color: '#64748B' } },
+        axisLabel: { color: '#94A3B8' }
+    },
+    yAxis: [
+        {
+            type: 'value',
+            name: '种数(种)',
+            nameTextStyle: { color: '#94A3B8' },
+            axisLine: { lineStyle: { color: '#64748B' } },
+            axisLabel: { color: '#94A3B8' },
+            splitLine: { lineStyle: { color: 'rgba(100, 116, 139, 0.2)' } }
+        },
+        {
+            type: 'value',
+            name: '印数(万册)',
+            nameTextStyle: { color: '#94A3B8' },
+            axisLine: { lineStyle: { color: '#64748B' } },
+            axisLabel: { color: '#94A3B8' },
+            splitLine: { show: false }
+        },
+        {
+            type: 'value',
+            name: '印张(千印张)',
+            position: 'right',
+            offset: 60,
+            nameTextStyle: { color: '#94A3B8' },
+            axisLine: { lineStyle: { color: '#64748B' } },
+            axisLabel: { color: '#94A3B8' },
+            splitLine: { show: false }
+        }
+    ],
+    series: [
+        {
+            name: '儿童读物种数',
+            type: 'bar',
+            data: bookData.childKinds,
+            itemStyle: { color: '#EC4899' }
+        },
+        {
+            name: '课本种数',
+            type: 'bar',
+            data: bookData.textKinds,
+            itemStyle: { color: '#A855F7' }
+        },
+        {
+            name: '儿童读物印数(万册)',
+            type: 'line',
+            yAxisIndex: 1,
+            data: bookData.childCopies,
+            symbol: 'circle',
+            lineStyle: { color: '#6366F1' },
+            itemStyle: { color: '#6366F1' }
+        },
+        {
+            name: '课本印数(万册)',
+            type: 'line',
+            yAxisIndex: 1,
+            data: bookData.textCopies,
+            symbol: 'circle',
+            lineStyle: { color: '#22C55E' },
+            itemStyle: { color: '#22C55E' }
+        },
+        {
+            name: '儿童读物印张(千印张)',
+            type: 'line',
+            yAxisIndex: 2,
+            data: bookData.childSheets,
+            symbol: 'circle',
+            lineStyle: { color: '#F97316' },
+            itemStyle: { color: '#F97316' }
+        },
+        {
+            name: '课本印张(千印张)',
+            type: 'line',
+            yAxisIndex: 2,
+            data: bookData.textSheets,
+            symbol: 'circle',
+            lineStyle: { color: '#FACC15' },
+            itemStyle: { color: '#FACC15' }
+        }
+    ]
+});
+
+// 6. 2024年各地区学生在校人数（地图）
+charts.studentMapChart = echarts.init(document.getElementById('studentMapChart'));
+const studentMapData = [
+    { 
+        name: '贵阳市', 
+        total: 331629,
+        zhongzhi: 31522,
+        high: 120831,
+        junior: 83883,
+        primary: 94610,
+        special: 783
+    },
+    { 
+        name: '六盘水市', 
+        total: 251240,
+        zhongzhi: 39270,
+        high: 89204,
+        junior: 61571,
+        primary: 60597,
+        special: 598
+    },
+    { 
+        name: '遵义市', 
+        total: 409909,
+        zhongzhi: 23043,
+        high: 168507,
+        junior: 109721,
+        primary: 107303,
+        special: 1335
+    },
+    { 
+        name: '安顺市', 
+        total: 156905,
+        zhongzhi: 7396,
+        high: 65044,
+        junior: 45734,
+        primary: 38260,
+        special: 471
+    },
+    { 
+        name: '毕节市', 
+        total: 492214,
+        zhongzhi: 19051,
+        high: 212275,
+        junior: 136287,
+        primary: 122819,
+        special: 1782
+    },
+    { 
+        name: '铜仁市', 
+        total: 227186,
+        zhongzhi: 15772,
+        high: 98750,
+        junior: 61196,
+        primary: 50737,
+        special: 731
+    },
+    { 
+        name: '黔西南布依族苗族自治州', 
+        total: 209445,
+        zhongzhi: 5999,
+        high: 92689,
+        junior: 59243,
+        primary: 50965,
+        special: 549
+    },
+    { 
+        name: '黔东南苗族侗族自治州', 
+        total: 287004,
+        zhongzhi: 42274,
+        high: 109075,
+        junior: 70889,
+        primary: 63863,
+        special: 903
+    },
+    { 
+        name: '黔南布依族苗族自治州', 
+        total: 228794,
+        zhongzhi: 19659,
+        high: 91653,
+        junior: 61701,
+        primary: 55001,
+        special: 780
+    }
+];
+// 需要先加载贵州省地图 GeoJSON，否则地图会是空白
+fetch('https://geo.datav.aliyun.com/areas_v3/bound/520000_full.json')
+    .then(res => res.json())
+    .then(geoJson => {
+        echarts.registerMap('贵州', geoJson);
+        charts.studentMapChart.setOption({
+            tooltip: { 
+                trigger: 'item',
+                backgroundColor: 'rgba(15,23,42,0.92)',
+                borderColor: 'rgba(148,163,184,0.4)',
+                borderWidth: 1,
+                padding: 10,
+                extraCssText: 'backdrop-filter:blur(10px);border-radius:12px;',
+                textStyle: { color: '#E5E7EB', fontSize: 11 },
+                formatter: params => {
+                    const d = params.data || {};
+                    if (!d) return params.name;
+                    const num = v => v != null ? v.toLocaleString() : '-';
+                    return [
+                        `<div style="font-weight:600;font-size:13px;margin-bottom:4px;color:#F9FAFB;">${params.name} · 2024年在校学生</div>`,
+                        `<div style="display:flex;justify-content:space-between;font-size:12px;"><span style="color:#CBD5F5;">合计</span><span style="font-variant-numeric:tabular-nums;">${num(d.total)} <span style="color:#64748B;">人</span></span></div>`,
+                        `<div style="display:flex;justify-content:space-between;font-size:12px;"><span>中等职业教育</span><span style="font-variant-numeric:tabular-nums;">${num(d.zhongzhi)}</span></div>`,
+                        `<div style="display:flex;justify-content:space-between;font-size:12px;"><span>普通中学</span><span style="font-variant-numeric:tabular-nums;">${num(d.high)}</span></div>`,
+                        `<div style="display:flex;justify-content:space-between;font-size:12px;"><span>初中</span><span style="font-variant-numeric:tabular-nums;">${num(d.junior)}</span></div>`,
+                        `<div style="display:flex;justify-content:space-between;font-size:12px;"><span>小学</span><span style="font-variant-numeric:tabular-nums;">${num(d.primary)}</span></div>`,
+                        `<div style="display:flex;justify-content:space-between;font-size:12px;"><span>特殊教育</span><span style="font-variant-numeric:tabular-nums;">${num(d.special)}</span></div>`
+                    ].join('');
+                }
+            },
+            visualMap: [
+                {
+                    type: 'continuous',
+                    min: 100000,
+                    max: 500000,
+                    left: 20,
+                    top: 20,
+                    text: ['高', '低'],
+                    textStyle: { color: '#fff' },
+                    inRange: {
+                        color: ['rgba(59,130,246,0.15)', 'rgba(236, 72, 153, 0.9)']
+                    }
+                }
+            ],
+            series: [{
+                type: 'map',
+                map: '贵州',
+                roam: true, // 支持缩放平移
+                label: { 
+                    show: true, 
+                    color: '#fff',
+                    fontSize: 10
+                },
+                itemStyle: {
+                    borderColor: '#0F172A',
+                    borderWidth: 1
+                },
+                emphasis: {
+                    itemStyle: {
+                        shadowBlur: 10,
+                        shadowColor: 'rgba(236, 72, 153, 0.5)'
+                    }
+                },
+                data: studentMapData.map(item => ({
+                    name: item.name,
+                    value: item.total,
+                    ...item
+                }))
+            }]
+        });
+    })
+    .catch(err => {
+        console.error('贵州地图加载失败', err);
+    });
+}
+
+// 图表重绘函数
+function resizeAllCharts() {
+    Object.values(charts).forEach(chart => {
+        chart.resize();
+    });
+}
+
+// 窗口大小变化时重绘
+window.addEventListener('resize', resizeAllCharts);
+</script>
+    </div>
+    
+    <!-- 数据来源信息 -->
+    <footer class="fixed bottom-0 right-0 px-4 py-2 z-50">
+        <p class="text-xs text-slate-400/80 font-light">
+            数据来源：国家统计局、贵州省宏观经济数据库
+        </p>
+    </footer>
+</body>
+</html>
